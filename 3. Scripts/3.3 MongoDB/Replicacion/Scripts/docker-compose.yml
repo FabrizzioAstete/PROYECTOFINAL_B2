@@ -1,0 +1,22 @@
+# MongoDB 7 - réplica set rsMype de 3 nodos (replicación ASÍNCRONA). Levantar:  docker compose up -d   y luego ejecutar iniciar_replica.cmd (Windows) o iniciar_replica.sh
+# Topología: mongo1 = PRIMARIO (prioridad 2) | mongo2 = SECUNDARIO normal | mongo3 = SECUNDARIO RETARDADO 10 s (hidden, prioridad 0) -> hace visible la asincronía.
+services:
+  mongo1:
+    image: mongo:7
+    container_name: mongo1
+    command: ["mongod","--replSet","rsMype","--bind_ip_all","--port","27017"]
+    ports: ["27017:27017"]
+    volumes: ["m1:/data/db"]
+  mongo2:
+    image: mongo:7
+    container_name: mongo2
+    command: ["mongod","--replSet","rsMype","--bind_ip_all","--port","27017"]
+    ports: ["27018:27017"]
+    volumes: ["m2:/data/db"]
+  mongo3:
+    image: mongo:7
+    container_name: mongo3
+    command: ["mongod","--replSet","rsMype","--bind_ip_all","--port","27017"]
+    ports: ["27019:27017"]
+    volumes: ["m3:/data/db"]
+volumes: { m1: {}, m2: {}, m3: {} }

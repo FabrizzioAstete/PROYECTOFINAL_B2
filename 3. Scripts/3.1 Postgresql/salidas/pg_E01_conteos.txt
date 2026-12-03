@@ -1,0 +1,11 @@
+       t       | count 
+---------------+-------
+ COMERCIANTE   |   500
+ CATEGORIA     |     5
+ PROVEEDOR     |   500
+ PRODUCTO_ITEM |   500
+ VARIANTE_SKU  |   500
+ VENTA_PUNTO   |   500
+ DETALLE_VENTA |   500
+(7 filas)
+

@@ -1,0 +1,20 @@
+# MongoDB 7 - clúster con SHARDING: 1 config server (rsCfg), 2 shards (rsShard1, rsShard2) y 1 router mongos. Para laboratorio (config server de 1 nodo).
+# Arranque ordenado con iniciar_cluster.cmd / .sh (mongos necesita que el config server ya esté iniciado).
+services:
+  cfg1:
+    image: mongo:7
+    container_name: cfg1
+    command: ["mongod","--configsvr","--replSet","rsCfg","--port","27019","--bind_ip_all"]
+  shard1:
+    image: mongo:7
+    container_name: shard1
+    command: ["mongod","--shardsvr","--replSet","rsShard1","--port","27018","--bind_ip_all"]
+  shard2:
+    image: mongo:7
+    container_name: shard2
+    command: ["mongod","--shardsvr","--replSet","rsShard2","--port","27018","--bind_ip_all"]
+  mongos:
+    image: mongo:7
+    container_name: mongos
+    command: ["mongos","--configdb","rsCfg/cfg1:27019","--bind_ip_all","--port","27017"]
+    ports: ["27117:27017"]

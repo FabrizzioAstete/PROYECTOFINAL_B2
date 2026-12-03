@@ -1,0 +1,84 @@
+                              Listado de roles
+ Nombre de rol |                         Atributos                          
+---------------+------------------------------------------------------------
+ postgres      | Superusuario, Crear rol, Crear BD, Replicación, Ignora RLS
+ rol_analista  | No puede conectarse
+ rol_operador  | No puede conectarse
+ rol_soporte   | No puede conectarse
+ usr_analista  | 20 conexiones
+ usr_operador  | 20 conexiones
+ usr_soporte   | 5 conexiones
+
+   grantee    |    table_name     | privilege_type 
+--------------+-------------------+----------------
+ rol_analista | categoria         | SELECT
+ rol_analista | comerciante       | SELECT
+ rol_analista | detalle_venta     | SELECT
+ rol_analista | producto_item     | SELECT
+ rol_analista | proveedor         | SELECT
+ rol_analista | variante_sku      | SELECT
+ rol_analista | venta_frag_2026q1 | SELECT
+ rol_analista | venta_frag_2026q2 | SELECT
+ rol_analista | venta_frag_2026q3 | SELECT
+ rol_analista | venta_frag_2026q4 | SELECT
+ rol_analista | venta_frag_2027   | SELECT
+ rol_analista | venta_frag_hist   | SELECT
+ rol_analista | venta_frag_otros  | SELECT
+ rol_analista | venta_punto       | SELECT
+ rol_analista | venta_punto_frag  | SELECT
+ rol_operador | categoria         | INSERT
+ rol_operador | categoria         | SELECT
+ rol_operador | categoria         | UPDATE
+ rol_operador | comerciante       | INSERT
+ rol_operador | comerciante       | SELECT
+ rol_operador | comerciante       | UPDATE
+ rol_operador | detalle_venta     | INSERT
+ rol_operador | detalle_venta     | SELECT
+ rol_operador | detalle_venta     | UPDATE
+ rol_operador | producto_item     | INSERT
+ rol_operador | producto_item     | SELECT
+ rol_operador | producto_item     | UPDATE
+ rol_operador | proveedor         | INSERT
+ rol_operador | proveedor         | SELECT
+ rol_operador | proveedor         | UPDATE
+ rol_operador | variante_sku      | INSERT
+ rol_operador | variante_sku      | SELECT
+ rol_operador | variante_sku      | UPDATE
+ rol_operador | venta_frag_2026q1 | INSERT
+ rol_operador | venta_frag_2026q1 | SELECT
+ rol_operador | venta_frag_2026q1 | UPDATE
+ rol_operador | venta_frag_2026q2 | INSERT
+ rol_operador | venta_frag_2026q2 | SELECT
+ rol_operador | venta_frag_2026q2 | UPDATE
+ rol_operador | venta_frag_2026q3 | INSERT
+ rol_operador | venta_frag_2026q3 | SELECT
+ rol_operador | venta_frag_2026q3 | UPDATE
+ rol_operador | venta_frag_2026q4 | INSERT
+ rol_operador | venta_frag_2026q4 | SELECT
+ rol_operador | venta_frag_2026q4 | UPDATE
+ rol_operador | venta_frag_2027   | INSERT
+ rol_operador | venta_frag_2027   | SELECT
+ rol_operador | venta_frag_2027   | UPDATE
+ rol_operador | venta_frag_hist   | INSERT
+ rol_operador | venta_frag_hist   | SELECT
+ rol_operador | venta_frag_hist   | UPDATE
+ rol_operador | venta_frag_otros  | INSERT
+ rol_operador | venta_frag_otros  | SELECT
+ rol_operador | venta_frag_otros  | UPDATE
+ rol_operador | venta_punto       | INSERT
+ rol_operador | venta_punto       | SELECT
+ rol_operador | venta_punto       | UPDATE
+ rol_operador | venta_punto_frag  | INSERT
+ rol_operador | venta_punto_frag  | SELECT
+ rol_operador | venta_punto_frag  | UPDATE
+ rol_soporte  | comerciante       | SELECT
+ rol_soporte  | producto_item     | SELECT
+ rol_soporte  | variante_sku      | SELECT
+(63 filas)
+
+   grantee   | table_name  |    column_name    | privilege_type 
+-------------+-------------+-------------------+----------------
+ rol_soporte | comerciante | telefono_whatsapp | UPDATE
+ rol_soporte | comerciante | email             | UPDATE
+(2 filas)
+

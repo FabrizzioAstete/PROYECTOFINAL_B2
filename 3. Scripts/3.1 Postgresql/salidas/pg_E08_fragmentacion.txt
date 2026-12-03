@@ -1,0 +1,12 @@
+     fragmento     | count 
+-------------------+-------
+ venta_frag_2026q3 |   284
+ venta_frag_2026q4 |   216
+(2 filas)
+
+                                                                    QUERY PLAN                                                                    
+--------------------------------------------------------------------------------------------------------------------------------------------------
+ Seq Scan on venta_frag_2026q4 venta_punto_frag  (cost=0.00..5.24 rows=216 width=37)
+   Filter: ((fe_venta >= '2026-10-01 00:00:00'::timestamp without time zone) AND (fe_venta < '2027-01-01 00:00:00'::timestamp without time zone))
+(2 filas)
+

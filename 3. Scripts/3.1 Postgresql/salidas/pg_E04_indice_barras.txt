@@ -1,0 +1,28 @@
+DROP INDEX
+ANALYZE
+                                                QUERY PLAN                                                
+----------------------------------------------------------------------------------------------------------
+ Seq Scan on variante_sku  (cost=0.00..14.50 rows=1 width=9) (actual time=0.010..0.050 rows=1.00 loops=1)
+   Filter: (((codigo_barras)::text = '7750000000010'::text) AND ((estado)::text = 'ACTIVO'::text))
+   Rows Removed by Filter: 499
+   Buffers: shared hit=7
+ Planning:
+   Buffers: shared hit=16
+ Planning Time: 0.087 ms
+ Execution Time: 0.058 ms
+(8 filas)
+
+CREATE INDEX
+ANALYZE
+                                                              QUERY PLAN                                                              
+--------------------------------------------------------------------------------------------------------------------------------------
+ Index Scan using ix_sku_barras_activo on variante_sku  (cost=0.27..8.29 rows=1 width=9) (actual time=0.056..0.057 rows=1.00 loops=1)
+   Index Cond: ((codigo_barras)::text = '7750000000010'::text)
+   Index Searches: 1
+   Buffers: shared hit=1 read=2
+ Planning:
+   Buffers: shared hit=14 read=1
+ Planning Time: 0.241 ms
+ Execution Time: 0.068 ms
+(8 filas)
+

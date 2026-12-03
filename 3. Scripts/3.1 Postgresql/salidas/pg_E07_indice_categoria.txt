@@ -1,0 +1,24 @@
+                                                                       QUERY PLAN                                                                       
+--------------------------------------------------------------------------------------------------------------------------------------------------------
+ Hash Join  (cost=15.92..29.25 rows=100 width=22) (actual time=0.066..0.120 rows=100.00 loops=1)
+   Hash Cond: (v.id_producto = p.id_producto)
+   Buffers: shared hit=16
+   ->  Seq Scan on variante_sku v  (cost=0.00..12.00 rows=500 width=9) (actual time=0.008..0.029 rows=500.00 loops=1)
+         Buffers: shared hit=7
+   ->  Hash  (cost=14.67..14.67 rows=100 width=21) (actual time=0.053..0.053 rows=100.00 loops=1)
+         Buckets: 1024  Batches: 1  Memory Usage: 14kB
+         Buffers: shared hit=9
+         ->  Bitmap Heap Scan on producto_item p  (cost=5.17..14.67 rows=100 width=21) (actual time=0.024..0.042 rows=100.00 loops=1)
+               Recheck Cond: ((id_categoria = 3) AND ((estado)::text = 'ACTIVO'::text))
+               Heap Blocks: exact=8
+               Buffers: shared hit=9
+               ->  Bitmap Index Scan on ix_producto_categoria_estado  (cost=0.00..5.15 rows=100 width=0) (actual time=0.016..0.017 rows=100.00 loops=1)
+                     Index Cond: ((id_categoria = 3) AND ((estado)::text = 'ACTIVO'::text))
+                     Index Searches: 1
+                     Buffers: shared hit=1
+ Planning:
+   Buffers: shared hit=24
+ Planning Time: 0.182 ms
+ Execution Time: 0.136 ms
+(20 filas)
+

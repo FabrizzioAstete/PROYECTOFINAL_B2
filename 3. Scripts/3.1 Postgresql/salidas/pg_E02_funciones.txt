@@ -1,0 +1,40 @@
+ id_comerciante | id_sku | producto | codigo_sku | stock_actual | stock_minimo 
+----------------+--------+----------+------------+--------------+--------------
+(0 filas)
+
+   canal   | nro_ventas | importe 
+-----------+------------+---------
+ ECOMMERCE |          1 |   32.00
+(1 fila)
+
+ ticket_promedio 
+-----------------
+           32.00
+(1 fila)
+
+ p_id_venta 
+------------
+        502
+(1 fila)
+
+ id_sku | stock_actual 
+--------+--------------
+      1 |            0
+(1 fila)
+
+ id_venta | id_comerciante |         fe_venta          | total | metodo_pago | canal  |   estado   
+----------+----------------+---------------------------+-------+-------------+--------+------------
+      502 |              1 | 2026-12-03 01:01:36.71584 | 16.00 | YAPE        | TIENDA | REGISTRADA
+(1 fila)
+
+CALL
+ id_venta | estado  
+----------+---------
+      502 | ANULADA
+(1 fila)
+
+ id_sku | stock_actual 
+--------+--------------
+      1 |            1
+(1 fila)
+

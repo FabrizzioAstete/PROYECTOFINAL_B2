@@ -1,0 +1,22 @@
+CREATE INDEX
+   indexrelname   | tamano 
+------------------+--------
+ brin_venta_fecha | 24 kB
+ tmp_btree_fecha  | 32 kB
+(2 filas)
+
+DROP INDEX
+                                                                       QUERY PLAN                                                                       
+--------------------------------------------------------------------------------------------------------------------------------------------------------
+ Aggregate  (cost=17.52..17.53 rows=1 width=40) (actual time=0.035..0.035 rows=1.00 loops=1)
+   Buffers: shared hit=10
+   ->  Seq Scan on venta_punto  (cost=0.00..17.52 rows=1 width=5) (actual time=0.033..0.033 rows=0.00 loops=1)
+         Filter: ((fe_venta >= '2026-06-01 00:00:00'::timestamp without time zone) AND (fe_venta < '2026-07-01 00:00:00'::timestamp without time zone))
+         Rows Removed by Filter: 501
+         Buffers: shared hit=10
+ Planning:
+   Buffers: shared hit=8
+ Planning Time: 0.133 ms
+ Execution Time: 0.048 ms
+(10 filas)
+
